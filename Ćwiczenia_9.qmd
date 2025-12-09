@@ -1,0 +1,146 @@
+---
+title: "Analiza danych birthwt"
+subtitle: "Czynniki wpływające na wagę urodzeniową noworodków"
+author: "Volha Yakubets" 
+institute: "Uniwersytet przyrodniczy w Poznaniu"
+date: "2026"
+date-format: "[Programowanie w R] 2025/2026"
+bibliography: references.bib
+execute:
+  echo: true
+format: 
+  revealjs:
+    theme: [default, style/theme.scss]
+    css: style/theme.css
+    html-math-method: mathml
+    margin-left: '3rem'
+    slide-number: true
+    navigation-mode: linear
+    embed-resources: true 
+    toc: false
+    toc-depth: 1
+    toc-title: "Plan przedmiotu"
+    show-slide-number: all
+    pdf-max-pages-per-slide: 1
+    code-block-bg: true
+    highlight-style: arrow
+progress: true
+menu: true
+smaller: true
+scrollable: false
+margin: 0.1
+revealOptions:
+  width: 1280
+  height: 720
+disable-layout: false
+transition: fade
+transition-speed: default
+engine: knitr
+---
+
+# Wprowadzenie
+
+Celem tej przezentacji jest zbadanie, jakie czynniki matczyne wpływają na wagę noworodka przy porodzie.
+
+::: callout-note
+W analizie został wykorzystany zbiór danych *birthwt* z pakietu MASS
+:::
+![logo](fig/dziecko.webp){width=50%}
+
+
+# **Opis zbioru danych**
+
+Zbiór danych *birthwt* zawiera 189 obserwacji dotyczących:<br>
+
+- Wagi noworodka ('bwt')  
+- Wieku matki ('age')  
+- Wagi matki ('lwt')  
+- Palenia papierosów ('smoke')<br>
+- Rasy ('race')<br>
+- Wcześniejszej  ciąży ('ptl')<br>
+- Ciśnienia krwi ('hr')
+
+# **Struktura danych**
+
+````{r, echo = FALSE}
+library(MASS)
+data(birthwt)
+library(kableExtra)
+kable(head(birthwt))  %>% 
+  kable_paper(c("striped", "hover"), full_width = F)
+````
+
+
+# Waga noworodków - rozkład
+````{r, echo = FALSE}
+library(ggplot2)
+ggplot(birthwt, aes(bwt))+
+  geom_histogram(fill = "steelblue")+
+  labs(title = 'Rozkład wagi urzodzeniowej')
+````
+
+Widać dużą zmienność masy noworodków
+
+# Waga matki a waga dziecka
+
+````{r, echo = FALSE}
+ggplot(birthwt, aes(lwt, bwt))+
+  geom_point(color = "steelblue")+
+  labs(x = "Waga matki", y = "Waga noworodka")
+````
+
+Wyższa waga matki wiąże się z wyższą wagą noworodka
+
+# Rasa a waga noworodka
+````{r, echo = FALSE}
+ggplot(birthwt, aes(factor(race), bwt, fill = factor(race)))+
+  geom_boxplot()+
+  labs(x = "Rasa matki", y = "Waga noworodka")
+````
+
+Występują różnice pomiędzy grupami rasowymi
+
+# Palenie a waga noworodka
+````{r, echo = FALSE}
+ggplot(birthwt, aes(factor(smoke), bwt, fill = factor(smoke)))+
+  geom_boxplot()+
+  labs(x = "Palenie (0 = nie, 1 = tak)", y = "Waga noworodka")
+````
+
+Dzieci matek palących są zwykle lziejsze
+
+# Nadciśnienie 
+
+````{r, echo = FALSE}
+table(birthwt$ht)
+````
+Nadciśnienie występuje rzadziej, ale mozę wpływać na wynik
+
+
+
+# Kluczowe wnioski
+
+Na podstawie danych: <br>
+1. **waga matki** pozytywnie wpływa na wagę dziecka <br>
+2. **palenie** silnie obniża wagę noworodka<br>
+3. **rasa** wpływa istotnie statystycznie<br>
+
+# Podwumowanie
+
+Dane *birthwt* pozwalają analizować czynniki zdrowotne matek
+
+Największy wpływ na wagę noworodka mają: waga matki, palenie i rasa
+
+Wyniki potwierdzają znane zależnośi medyczne
+
+
+
+
+
+# Bibliografia
+
+Dane ananlizowane z użyciem pakietu *ggplot2* 
+
+
+
+
